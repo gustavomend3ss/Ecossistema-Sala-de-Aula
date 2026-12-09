@@ -1,0 +1,49 @@
+W01  | Login de prof.gabriel com senha errada
+     -> HTTP 401: "Usuário ou senha incorretos."
+
+W02  | GET /turmas sem token
+     -> HTTP 401: "Sessão ausente ou expirada. Entre novamente."
+
+W03  | Token com a carga trocada; depois, token vencido
+     -> HTTP 401; HTTP 401
+
+W04  | Cinco senhas erradas e, na sexta tentativa, a senha certa
+     -> HTTP 429, Retry-After 900 s; ana.lima entra normalmente (HTTP 200)
+
+W05  | Cabeçalhos de qualquer resposta da API
+     -> X-Content-Type-Options nosniff; X-Frame-Options DENY; Cache-Control no-store
+
+W06  | Ana abre a matrícula do Bruno; prof.gabriel abre a turma de Banco de Dados (da prof.helena)
+     -> HTTP 404: "Registro não encontrado ou sem permissão de acesso."; HTTP 404
+
+W07  | Ana tenta mudar a própria nota e marcar uma entrega
+     -> HTTP 403; HTTP 403
+
+W08  | PUT de nota 11 numa avaliação de 0 a 10
+     -> HTTP 422: "A nota 11,0 está fora da escala de 0 a 10,0. Nada foi salvo."; nota continua 7,0
+
+W09  | Ana cria, edita e remove um pedido; Carla e o professor tentam removê-lo
+     -> criar HTTP 201; editar HTTP 200 ("Avaliação 2"); Carla HTTP 404; professor HTTP 403; Ana remove HTTP 204
+
+W10  | Pedido com mensagem "   oi   " (só 2 letras depois da limpeza)
+     -> HTTP 422
+
+W11  | Ana edita um pedido que o professor já respondeu
+     -> HTTP 409: "O professor já respondeu este pedido: ele não pode mais ser alterado."
+
+W12  | prof.helena abre a conversa do assistente de prof.gabriel
+     -> HTTP 404
+
+W13  | Data de criação de uma análise devolvida pela API
+     -> criado_em = 2026-12-09T21:20:34.865327+00:00
+
+W14  | Atividade com título "  Lista\t3:   lógica  "; título "ab"; prazo 31/12/2026; turma alheia
+     -> HTTP 201, título gravado "Lista 3: lógica"; HTTP 422; HTTP 422; HTTP 404
+
+W15  | Radar da atividade "Mapa de frames" na turma de IA
+     -> contagem {'entregue': 1, 'entregue_atraso': 0, 'atrasada': 2, 'aberta': 0}
+
+W16  | Professor marca a entrega do Bruno (A02) no mapa de frames
+     -> HTTP 200; contagem passa a {'entregue': 1, 'entregue_atraso': 1, 'atrasada': 1, 'aberta': 0}
+
+16 cenários executados. Resultado gravado em evidencias_web.txt
