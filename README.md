@@ -173,6 +173,7 @@ As senhas `demo123` são públicas de propósito, para a demonstração. Em uso 
 ```bash
 cd backend && pytest -q          # 92 passam em SQLite; 1 teste adicional exige PostgreSQL
 python evidencias.py             # saída obtida de cada cenário (T01 a T09, C1 a C10)
+python evidencias_web.py         # cenários da plataforma web (W01 a W16)
 TEST_DATABASE_URL=postgresql+psycopg://usuario:senha@localhost:5432/banco pytest -q   # os 93, em PostgreSQL
 cd app && flutter analyze && flutter test
 ```

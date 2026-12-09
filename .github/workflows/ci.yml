@@ -60,6 +60,7 @@ jobs:
         run: |
           set -o pipefail
           python evidencias.py 2>&1 | tee ../out/logs/evidencias.txt
+          python evidencias_web.py 2>&1 | tee ../out/logs/evidencias_web.txt
 
       # --------------------------------------------------------- Flutter
       - uses: subosito/flutter-action@v2
